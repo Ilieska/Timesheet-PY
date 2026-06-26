@@ -1,0 +1,27 @@
+# env
+.venv/
+.env
+
+# IDE
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# testing / tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# builds
+dist/
+build/
+
+# uv (optional)
+# uv.lock
+
+.gitlab-ci.yml

@@ -1,0 +1,87 @@
+services:
+  db:
+    image: postgres:17
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    environment:
+      POSTGRES_USER: ${DATABASE__POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DATABASE__POSTGRES_PASSWORD}
+      POSTGRES_DB: ${DATABASE__POSTGRES_DB}
+    volumes:
+      - timesheet-py-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - timesheet-py
+
+
+  test_db:
+    image: postgres:17
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_USER: ${DATABASE__POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DATABASE__POSTGRES_PASSWORD}
+      POSTGRES_DB: timesheet_test
+    volumes:
+      - timesheet-py-test-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - timesheet-py
+
+
+  mailpit:
+    image: 'axllent/mailpit:latest'
+    ports:
+      - '${FORWARD_MAILPIT_PORT:-1025}:1025'
+      - '${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025'
+    networks:
+      - timesheet-py
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    depends_on:
+      - db
+    networks:
+      - timesheet-py
+      
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    networks:
+      - timesheet-py
+
+  test_redis:
+    image: redis:7
+    ports:
+      - "6380:6379"
+    networks:
+      - timesheet-py
+    
+networks:
+  timesheet-py:
+    driver: bridge
+
+volumes:
+  timesheet-py-db:
+  timesheet-py-test-db:

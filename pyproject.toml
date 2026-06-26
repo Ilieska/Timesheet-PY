@@ -1,0 +1,33 @@
+[project]
+name = "timesheet-python"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic",
+    "apscheduler",
+    "asyncpg",
+    "fastapi",
+    "fastapi-mail",
+    "httpx",
+    "psycopg[binary]",
+    "pwdlib[bcrypt]",
+    "pydantic",
+    "pydantic-settings",
+    "pydantic[email]",
+    "pyjwt",
+    "pytest",
+    "pytest-asyncio",
+    "redis[hiredis]",
+    "requests",
+    "sqlalchemy",
+    "uvicorn[standard]",
+    "python-multipart>=0.0.32",
+]
+
+[dependency-groups]
+dev = [
+    "fakeredis",
+    "ruff>=0.15.14",
+]
